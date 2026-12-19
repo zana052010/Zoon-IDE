@@ -1,0 +1,37 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Native .NET 10 Avalonia UI 12.2 + SkiaSharp 3.119 (modern SkRP shader pipeline) -->
+    <PackageVersion Include="Avalonia" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Diagnostics" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Skia" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Headless" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Headless.XUnit" Version="12.2.2" />
+
+    <!-- Code Editor & TextMate Grammars (.NET 10 / Avalonia 12) -->
+    <PackageVersion Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
+    <PackageVersion Include="AvaloniaEdit.TextMate" Version="12.0.0" />
+    <PackageVersion Include="TextMateSharp.Grammars" Version="2.0.5" />
+
+    <!-- Embedded C# Compiler (Roslyn for .NET 10 / C# 14) -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.3.0" />
+
+    <!-- MVVM & Core .NET 10 Infrastructure -->
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+
+    <!-- SkiaSharp 3.119.4 (aligned with Avalonia.Skia 12.2.2) -->
+    <PackageVersion Include="SkiaSharp" Version="3.119.4" />
+
+    <!-- Testing -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageVersion Include="xunit.v3" Version="3.2.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+</Project>

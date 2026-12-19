@@ -1,0 +1,116 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Zoon.Editor.Controls"
+             x:Class="Zoon.Editor.Controls.MonochromeDiffViewer">
+  <Grid RowDefinitions="34,26,*">
+    <!-- Minimal Monochrome Diff Header -->
+    <Border Grid.Row="0" BorderBrush="#14FFFFFF" BorderThickness="0,0,0,1" Padding="16,0">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <TextBlock x:Name="DiffTitleText"
+                   Grid.Column="0"
+                   Text="Diff — Original ↔ Zoon Agent Changes"
+                   Foreground="#D4D4D4"
+                   FontSize="11.5"
+                   VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center" Margin="10,0">
+          <TextBlock x:Name="AddedBadge" Text="+0" Foreground="#FFFFFF" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="11.5" FontWeight="SemiBold" />
+          <TextBlock x:Name="RemovedBadge" Text="-0" Foreground="#737373" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="11.5" FontWeight="SemiBold" />
+        </StackPanel>
+        <Button x:Name="ToggleLayoutBtn"
+                Grid.Column="2"
+                Height="22"
+                Padding="9,0"
+                CornerRadius="999"
+                Background="#18FFFFFF"
+                BorderBrush="#28FFFFFF"
+                BorderThickness="1"
+                Click="OnToggleDiffLayoutClick"
+                ToolTip.Tip="Переключить Split (Side-by-Side) / Unified Diff">
+          <TextBlock x:Name="LayoutToggleText" Text="Split" FontSize="10" Foreground="#D4D4D4" VerticalAlignment="Center" />
+        </Button>
+      </Grid>
+    </Border>
+
+    <!-- Column Subheader for Side-by-Side Mode -->
+    <Grid x:Name="SplitSubHeader" Grid.Row="1" ColumnDefinitions="*,1,*">
+      <Border Grid.Column="0" BorderBrush="#10FFFFFF" BorderThickness="0,0,0,1" Padding="14,0">
+        <TextBlock Text="ORIGINAL" FontSize="9.5" LetterSpacing="1.3" Foreground="#737373" VerticalAlignment="Center" />
+      </Border>
+      <Border Grid.Column="1" Background="#16FFFFFF" />
+      <Border Grid.Column="2" BorderBrush="#10FFFFFF" BorderThickness="0,0,0,1" Padding="14,0">
+        <TextBlock Text="MODIFIED / AGENT CHANGES" FontSize="9.5" LetterSpacing="1.3" Foreground="#A6A6A6" VerticalAlignment="Center" />
+      </Border>
+    </Grid>
+
+    <!-- Diff Body -->
+    <Grid Grid.Row="2">
+      <TextBlock x:Name="NoChangesText"
+                 IsVisible="False"
+                 Text="Изменений по сравнению с исходной версией нет"
+                 Foreground="#737373"
+                 FontSize="12.5"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center" />
+
+      <!-- Side-by-Side Split Diff View (Default, Cline-style, pixel-locked 50/50 columns) -->
+      <ScrollViewer x:Name="SplitDiffScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="0,4,0,12">
+        <ItemsControl x:Name="SplitDiffItemsControl">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="local:SideBySideDiffRowModel">
+              <Grid ColumnDefinitions="*,1,*">
+                <!-- Left Pane: Original -->
+                <Border Grid.Column="0"
+                        ClipToBounds="True"
+                        Background="{Binding LeftBackground}"
+                        BorderBrush="{Binding LeftAccent}"
+                        BorderThickness="2,0,0,0"
+                        Padding="8,1.5">
+                  <Grid ColumnDefinitions="30,14,*">
+                    <TextBlock Grid.Column="0" Text="{Binding LeftLineNum}" Foreground="#595959" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="11" HorizontalAlignment="Right" Margin="0,0,6,0" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding LeftPrefix}" Foreground="{Binding LeftPrefixBrush}" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding LeftCode}" Foreground="{Binding LeftCodeBrush}" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="11.5" LineHeight="19" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding LeftCode}" VerticalAlignment="Center" />
+                  </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Background="#16FFFFFF" />
+
+                <!-- Right Pane: Modified -->
+                <Border Grid.Column="2"
+                        ClipToBounds="True"
+                        Background="{Binding RightBackground}"
+                        BorderBrush="{Binding RightAccent}"
+                        BorderThickness="2,0,0,0"
+                        Padding="8,1.5">
+                  <Grid ColumnDefinitions="30,14,*">
+                    <TextBlock Grid.Column="0" Text="{Binding RightLineNum}" Foreground="#595959" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="11" HorizontalAlignment="Right" Margin="0,0,6,0" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding RightPrefix}" Foreground="{Binding RightPrefixBrush}" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding RightCode}" Foreground="{Binding RightCodeBrush}" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="11.5" LineHeight="19" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding RightCode}" VerticalAlignment="Center" />
+                  </Grid>
+                </Border>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+
+      <!-- Unified Diff View -->
+      <ScrollViewer x:Name="DiffScroll" IsVisible="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Padding="0,6,0,12">
+        <ItemsControl x:Name="DiffItemsControl">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="local:DiffRowModel">
+              <Border Background="{Binding RowBackground}" BorderBrush="{Binding LeftAccent}" BorderThickness="{Binding AccentThickness}" Padding="10,2">
+                <Grid ColumnDefinitions="40,40,22,*">
+                  <TextBlock Grid.Column="0" Text="{Binding OldLine}" Foreground="#595959" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="12" HorizontalAlignment="Right" Margin="0,0,10,0" />
+                  <TextBlock Grid.Column="1" Text="{Binding NewLine}" Foreground="#595959" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="12" HorizontalAlignment="Right" Margin="0,0,10,0" />
+                  <TextBlock Grid.Column="2" Text="{Binding Prefix}" Foreground="{Binding PrefixBrush}" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                  <TextBlock Grid.Column="3" Text="{Binding Code}" Foreground="{Binding CodeBrush}" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="12.5" LineHeight="20" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>

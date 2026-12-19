@@ -1,0 +1,165 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Zoon.App.App"
+             RequestedThemeVariant="Dark">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+          <!-- Strict Neutral Monochrome Overrides for Avalonia FluentTheme -->
+          <Color x:Key="SystemAccentColor">#D4D4D4</Color>
+          <Color x:Key="SystemAccentColorDark1">#B5B5B5</Color>
+          <Color x:Key="SystemAccentColorDark2">#8C8C8C</Color>
+          <Color x:Key="SystemAccentColorDark3">#525252</Color>
+          <Color x:Key="SystemAccentColorLight1">#E5E5E5</Color>
+          <Color x:Key="SystemAccentColorLight2">#F2F2F2</Color>
+          <Color x:Key="SystemAccentColorLight3">#FFFFFF</Color>
+
+          <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#33FFFFFF" />
+          <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="#1AFFFFFF" />
+          <SolidColorBrush x:Key="SystemControlHighlightListAccentMediumBrush" Color="#26FFFFFF" />
+          <SolidColorBrush x:Key="SystemControlHighlightListAccentHighBrush" Color="#33FFFFFF" />
+
+          <!-- Standard Buttons (:pointerover / :pressed / :disabled) -->
+          <SolidColorBrush x:Key="ButtonBackground" Color="#12FFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#29FFFFFF" />
+          <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#08FFFFFF" />
+          <SolidColorBrush x:Key="ButtonForeground" Color="#E5E5E5" />
+          <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#595959" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#38FFFFFF" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#47FFFFFF" />
+          <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#0DFFFFFF" />
+
+          <!-- TextControls -->
+          <SolidColorBrush x:Key="TextControlBorderBrush" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#33FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#47FFFFFF" />
+          <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+          <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+          <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="Transparent" />
+          <SolidColorBrush x:Key="TextControlSelectionHighlightColor" Color="#33FFFFFF" />
+          <SolidColorBrush x:Key="TextControlForeground" Color="#E5E5E5" />
+          <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#595959" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#737373" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#8C8C8C" />
+          <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#737373" />
+
+          <!-- ListBox / Items -->
+          <SolidColorBrush x:Key="ListBoxItemBackgroundPointerOver" Color="#14FFFFFF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelected" Color="#1AFFFFFF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedPointerOver" Color="#22FFFFFF" />
+          <SolidColorBrush x:Key="ListBoxItemBackgroundSelectedUnfocused" Color="#14FFFFFF" />
+
+          <!-- ContextMenu & MenuFlyout -->
+          <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#EB121212" />
+          <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#2EFFFFFF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="#1AFFFFFF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="#26FFFFFF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemForeground" Color="#E5E5E5" />
+          <SolidColorBrush x:Key="MenuFlyoutItemForegroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemForegroundPressed" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="MenuFlyoutItemForegroundDisabled" Color="#595959" />
+          <SolidColorBrush x:Key="MenuFlyoutSubItemBackgroundPointerOver" Color="#1AFFFFFF" />
+
+          <!-- ComboBox -->
+          <SolidColorBrush x:Key="ComboBoxBackground" Color="#14FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#1FFFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#26FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="#08FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#26FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#3DFFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="#4DFFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#F0121212" />
+          <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#2EFFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#18FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#22FFFFFF" />
+          <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#29FFFFFF" />
+
+          <!-- Ultra-thin Monochrome ScrollBar (0.18 idle -> 0.35 hover, zero track fill) -->
+          <x:Double x:Key="ScrollBarSize">6</x:Double>
+          <x:Double x:Key="ScrollBarThumbMinLength">24</x:Double>
+          <SolidColorBrush x:Key="ScrollBarThumbFill" Color="#2EFFFFFF" />
+          <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#59FFFFFF" />
+          <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#73FFFFFF" />
+          <SolidColorBrush x:Key="ScrollBarTrackFill" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarButtonBackground" Color="Transparent" />
+          <SolidColorBrush x:Key="ScrollBarButtonBackgroundPointerOver" Color="Transparent" />
+
+          <!-- Slider -->
+          <SolidColorBrush x:Key="SliderTrackFill" Color="#26FFFFFF" />
+          <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="#33FFFFFF" />
+          <SolidColorBrush x:Key="SliderTrackValueFill" Color="#CCFFFFFF" />
+          <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#E5E5E5" />
+          <SolidColorBrush x:Key="SliderThumbBackground" Color="#F2F2F2" />
+          <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#D4D4D4" />
+
+          <!-- CheckBox -->
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#D4D4D4" />
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#B8B8B8" />
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#E5E5E5" />
+          <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="#4DFFFFFF" />
+          <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#0A0A0A" />
+          <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#000000" />
+          <SolidColorBrush x:Key="CheckBoxForegroundUnchecked" Color="#CCCCCC" />
+          <SolidColorBrush x:Key="CheckBoxForegroundChecked" Color="#F2F2F2" />
+
+          <!-- ToolTip -->
+          <SolidColorBrush x:Key="ToolTipBackground" Color="#EE141414" />
+          <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#33FFFFFF" />
+          <SolidColorBrush x:Key="ToolTipForeground" Color="#E5E5E5" />
+
+          <Color x:Key="FocusStrokeColorOuter">#33FFFFFF</Color>
+          <Color x:Key="FocusStrokeColorInner">#00000000</Color>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark"
+                               Accent="#D4D4D4"
+                               AltHigh="#000000"
+                               AltLow="#0A0A0A"
+                               AltMedium="#0E0E0E"
+                               AltMediumHigh="#121212"
+                               AltMediumLow="#0C0C0C"
+                               BaseHigh="#FFFFFF"
+                               BaseLow="#262626"
+                               BaseMedium="#8C8C8C"
+                               BaseMediumHigh="#B8B8B8"
+                               BaseMediumLow="#595959"
+                               ChromeAltLow="#B8B8B8"
+                               ChromeBlackHigh="#000000"
+                               ChromeBlackLow="#1C1C1C"
+                               ChromeBlackMedium="#0A0A0A"
+                               ChromeBlackMediumLow="#141414"
+                               ChromeDisabledHigh="#333333"
+                               ChromeDisabledLow="#737373"
+                               ChromeGray="#737373"
+                               ChromeHigh="#242424"
+                               ChromeLow="#0D0D0D"
+                               ChromeMedium="#141414"
+                               ChromeMediumLow="#1A1A1A"
+                               ChromeWhite="#FFFFFF"
+                               ListLow="#121212"
+                               ListMedium="#1E1E1E"
+                               RegionColor="#0A0A0A" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+    <StyleInclude Source="avares://Zoon.UI/Themes/ZoonLiquidTheme.axaml" />
+  </Application.Styles>
+</Application>

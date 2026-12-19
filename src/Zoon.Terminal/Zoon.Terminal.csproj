@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Zoon.Terminal</RootNamespace>
+    <AssemblyName>Zoon.Terminal</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Zoon.Sdk\Zoon.Sdk.csproj" />
+    <ProjectReference Include="..\Zoon.Core\Zoon.Core.csproj" />
+    <ProjectReference Include="..\Zoon.UI\Zoon.UI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Zoon.Sdk</RootNamespace>
+    <AssemblyName>Zoon.Sdk</AssemblyName>
+  </PropertyGroup>
+</Project>

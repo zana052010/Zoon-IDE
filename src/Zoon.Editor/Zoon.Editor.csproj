@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Zoon.Editor</RootNamespace>
+    <AssemblyName>Zoon.Editor</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Zoon.Sdk\Zoon.Sdk.csproj" />
+    <ProjectReference Include="..\Zoon.Core\Zoon.Core.csproj" />
+    <ProjectReference Include="..\Zoon.UI\Zoon.UI.csproj" />
+    <ProjectReference Include="..\Zoon.Lsp\Zoon.Lsp.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" />
+    <PackageReference Include="AvaloniaEdit.TextMate" />
+    <PackageReference Include="TextMateSharp.Grammars" />
+  </ItemGroup>
+</Project>

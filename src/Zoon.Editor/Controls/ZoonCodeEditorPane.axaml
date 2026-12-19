@@ -1,0 +1,199 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ae="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+             xmlns:ui="clr-namespace:Zoon.UI.Controls;assembly=Zoon.UI"
+             x:Class="Zoon.Editor.Controls.ZoonCodeEditorPane">
+  <Grid x:Name="EditorRootGrid" ClipToBounds="True">
+    <ae:TextEditor x:Name="InnerEditor"
+                   Margin="8,8,10,12"
+                   Background="Transparent"
+                   Foreground="#E5E5E5"
+                   LineNumbersForeground="#595959"
+                   ShowLineNumbers="True"
+                   FontFamily="{DynamicResource ZoonMonoFont}"
+                   HorizontalScrollBarVisibility="Auto"
+                   VerticalScrollBarVisibility="Auto">
+      <ae:TextEditor.ContextMenu>
+        <ContextMenu>
+          <MenuItem Header="Вырезать" Click="OnCutClick" />
+          <MenuItem Header="Копировать" Click="OnCopyClick" />
+          <MenuItem Header="Вставить" Click="OnPasteClick" />
+          <Separator />
+          <MenuItem Header="Выделить всё" Click="OnSelectAllClick" />
+          <Separator />
+          <MenuItem Header="Свернуть все блоки" Click="OnFoldAllClick" />
+          <MenuItem Header="Развернуть все блоки" Click="OnUnfoldAllClick" />
+          <Separator />
+          <MenuItem Header="Сохранить файл (Ctrl+S)" Click="OnSaveClick" />
+        </ContextMenu>
+      </ae:TextEditor.ContextMenu>
+    </ae:TextEditor>
+
+    <ui:CodeMinimapControl x:Name="Minimap"
+                           Width="104"
+                           Height="122"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Top"
+                           Margin="0,12,20,0" />
+
+    <!-- ==================== VISUAL STUDIO CARET-ANCHORED INTELLISENSE LAYER ==================== -->
+    <Canvas x:Name="IntelliSenseCanvas" ClipToBounds="False">
+
+      <!-- 1. IntelliCode-style Inline Ghost Completion Suffix at Caret -->
+      <TextBlock x:Name="GhostInlineHint"
+                 IsVisible="False"
+                 IsHitTestVisible="False"
+                 Foreground="#46FFFFFF"
+                 FontFamily="{DynamicResource ZoonMonoFont}" />
+
+      <!-- 2. Visual Studio Parameter Info / Overload Signature Help (Floats Above Caret) -->
+      <ui:LiquidGlassPanel x:Name="SignatureHelpCard"
+                           IsVisible="False"
+                           MaxWidth="470"
+                           GlassCornerRadius="10"
+                           GlassOpacity="0.95"
+                           BlurRadius="22"
+                           RimStrength="1.30">
+        <StackPanel Margin="10,7" Spacing="3">
+          <Grid ColumnDefinitions="Auto,*">
+            <StackPanel x:Name="SignatureOverloadPager"
+                        Grid.Column="0"
+                        Orientation="Horizontal"
+                        Spacing="3"
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center">
+              <Button x:Name="SigPrevBtn"
+                      Focusable="False"
+                      Width="16" Height="16" Padding="0"
+                      Background="#18FFFFFF"
+                      CornerRadius="4"
+                      Click="OnPrevSignatureClick"
+                      ToolTip.Tip="Предыдущая перегрузка (↑)">
+                <TextBlock Text="▲" FontSize="8" Foreground="#CCCCCC" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Button>
+              <TextBlock x:Name="SignatureCountText"
+                         Text="1/1"
+                         FontFamily="{DynamicResource ZoonMonoFont}"
+                         FontSize="10"
+                         Foreground="#A6A6A6"
+                         VerticalAlignment="Center" />
+              <Button x:Name="SigNextBtn"
+                      Focusable="False"
+                      Width="16" Height="16" Padding="0"
+                      Background="#18FFFFFF"
+                      CornerRadius="4"
+                      Click="OnNextSignatureClick"
+                      ToolTip.Tip="Следующая перегрузка (↓)">
+                <TextBlock Text="▼" FontSize="8" Foreground="#CCCCCC" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Button>
+            </StackPanel>
+
+            <TextBlock x:Name="SignatureLabelBlock"
+                       Grid.Column="1"
+                       FontFamily="{DynamicResource ZoonMonoFont}"
+                       FontSize="11.5"
+                       Foreground="#B8B8B8"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center" />
+          </Grid>
+
+          <TextBlock x:Name="SignatureDocBlock"
+                     IsVisible="False"
+                     FontSize="11"
+                     Foreground="#8E8E8E"
+                     TextWrapping="Wrap" />
+        </StackPanel>
+      </ui:LiquidGlassPanel>
+
+      <!-- 3. Visual Studio Caret-Anchored Completion Dropdown + Kind Filter Bar -->
+      <ui:LiquidGlassPanel x:Name="CompletionListCard"
+                           IsVisible="False"
+                           Width="338"
+                           GlassCornerRadius="12"
+                           GlassOpacity="0.96"
+                           BlurRadius="24"
+                           RimStrength="1.32">
+        <Grid RowDefinitions="*,27">
+          <ScrollViewer x:Name="CompletionScrollViewer"
+                        Grid.Row="0"
+                        MaxHeight="234"
+                        Margin="4,4,4,2"
+                        Focusable="False"
+                        HorizontalScrollBarVisibility="Disabled"
+                        VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="CompletionRowsPanel" Spacing="1" />
+          </ScrollViewer>
+
+          <!-- Visual Studio Bottom Kind Filter Tabs + Shortcut Hint -->
+          <Border Grid.Row="1"
+                  BorderBrush="#18FFFFFF"
+                  BorderThickness="0,1,0,0"
+                  Padding="6,0,8,0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                <Button x:Name="FilterAllBtn" Focusable="False" Height="19" Padding="6,0" CornerRadius="5" Background="#28FFFFFF" Click="OnFilterAllClick" ToolTip.Tip="Все подсказки">
+                  <TextBlock Text="Все" FontSize="9.5" Foreground="#F2F2F2" VerticalAlignment="Center" />
+                </Button>
+                <Button x:Name="FilterFnBtn" Focusable="False" Height="19" Padding="5,0" CornerRadius="5" Background="Transparent" Click="OnFilterMethodsClick" ToolTip.Tip="Методы и функции">
+                  <TextBlock Text="FN" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="9.5" Foreground="#9E9E9E" VerticalAlignment="Center" />
+                </Button>
+                <Button x:Name="FilterTyBtn" Focusable="False" Height="19" Padding="5,0" CornerRadius="5" Background="Transparent" Click="OnFilterTypesClick" ToolTip.Tip="Типы, классы, заголовки">
+                  <TextBlock Text="TY" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="9.5" Foreground="#9E9E9E" VerticalAlignment="Center" />
+                </Button>
+                <Button x:Name="FilterPrBtn" Focusable="False" Height="19" Padding="5,0" CornerRadius="5" Background="Transparent" Click="OnFilterPropsClick" ToolTip.Tip="Свойства и поля">
+                  <TextBlock Text="PR" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="9.5" Foreground="#9E9E9E" VerticalAlignment="Center" />
+                </Button>
+                <Button x:Name="FilterVrBtn" Focusable="False" Height="19" Padding="5,0" CornerRadius="5" Background="Transparent" Click="OnFilterVarsClick" ToolTip.Tip="Локальные переменные">
+                  <TextBlock Text="VR" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="9.5" Foreground="#9E9E9E" VerticalAlignment="Center" />
+                </Button>
+                <Button x:Name="FilterSnBtn" Focusable="False" Height="19" Padding="5,0" CornerRadius="5" Background="Transparent" Click="OnFilterSnippetsClick" ToolTip.Tip="Сниппеты и ключевые слова">
+                  <TextBlock Text="SN" FontFamily="{DynamicResource ZoonMonoFont}" FontSize="9.5" Foreground="#9E9E9E" VerticalAlignment="Center" />
+                </Button>
+              </StackPanel>
+
+              <TextBlock x:Name="CompletionCounterText"
+                         Grid.Column="2"
+                         Text="Tab ↵"
+                         FontFamily="{DynamicResource ZoonMonoFont}"
+                         FontSize="9.5"
+                         Foreground="#787878"
+                         VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+        </Grid>
+      </ui:LiquidGlassPanel>
+
+      <!-- 4. Visual Studio Side Documentation & Full Signature Flyout -->
+      <ui:LiquidGlassPanel x:Name="CompletionSideDocCard"
+                           IsVisible="False"
+                           Width="312"
+                           MaxHeight="240"
+                           GlassCornerRadius="12"
+                           GlassOpacity="0.96"
+                           BlurRadius="24"
+                           RimStrength="1.28">
+        <ScrollViewer MaxHeight="224" Margin="11,9" Focusable="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="5">
+            <TextBlock x:Name="SideDocKindText"
+                       FontSize="9.5"
+                       LetterSpacing="1.1"
+                       Foreground="#8A8A8A" />
+            <TextBlock x:Name="SideDocSignatureText"
+                       FontFamily="{DynamicResource ZoonMonoFont}"
+                       FontSize="11.5"
+                       Foreground="#F2F2F2"
+                       LineHeight="17"
+                       TextWrapping="Wrap" />
+            <Border x:Name="SideDocDivider" Height="1" Background="#16FFFFFF" Margin="0,1" />
+            <TextBlock x:Name="SideDocDescriptionText"
+                       FontSize="11.5"
+                       LineHeight="17"
+                       Foreground="#B0B0B0"
+                       TextWrapping="Wrap" />
+          </StackPanel>
+        </ScrollViewer>
+      </ui:LiquidGlassPanel>
+
+    </Canvas>
+  </Grid>
+</UserControl>

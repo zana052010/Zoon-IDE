@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Zoon.App.ViewModels"
+        xmlns:ui="clr-namespace:Zoon.UI.Controls;assembly=Zoon.UI"
+        x:Class="Zoon.App.Views.DetachedPanelWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Zoon Window"
+        Icon="avares://Zoon.App/Assets/zoon-ide.png"
+        Width="780"
+        Height="560"
+        MinWidth="300"
+        MinHeight="220"
+        WindowStartupLocation="CenterOwner"
+        Background="#000000"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="-1">
+
+  <Grid>
+    <Image Source="avares://Zoon.App/Assets/backdrop.jpg"
+           Stretch="UniformToFill"
+           IsHitTestVisible="False" />
+
+    <Grid Margin="14" RowDefinitions="44,12,*">
+      <ui:LiquidGlassPanel Grid.Row="0"
+                           GlassCornerRadius="999"
+                           GlassOpacity="0.64"
+                           BlurRadius="24"
+                           RimStrength="1.14"
+                           PointerPressed="OnTitleBarPointerPressed">
+        <Grid ColumnDefinitions="Auto,*,Auto" Margin="16,0,12,0">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+            <Button Classes="window-dot" ToolTip.Tip="Вернуть в главное окно" Click="OnDockBackClick" />
+            <Button Classes="window-dot" ToolTip.Tip="Свернуть" Click="OnMinimizeClick" />
+            <Button Classes="window-dot" ToolTip.Tip="Развернуть" Click="OnMaximizeClick" />
+            <TextBlock x:Name="PanelTitleText"
+                       Text="ZOON · PANEL"
+                       FontSize="11.5"
+                       FontWeight="Medium"
+                       LetterSpacing="1.8"
+                       Foreground="#E5E5E5"
+                       Margin="10,0,0,0"
+                       VerticalAlignment="Center" />
+          </StackPanel>
+
+          <ui:LiquidGlassButton Grid.Column="2"
+                                Height="28"
+                                Padding="12,0"
+                                GlassCornerRadius="999"
+                                Variant="RaisedPill"
+                                LiquidIntensity="{Binding LiquidGlassIntensity}"
+                                Click="OnDockBackClick"
+                                ToolTip.Tip="Вернуть панель обратно в главное окно Zoon IDE">
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <Viewbox Width="12" Height="12">
+                <Path Classes="mono-icon" Width="24" Height="24"
+                      Data="M15,19 H6 A2,2 0 0,1 4,17 V7 A2,2 0 0,1 6,5 H18 A2,2 0 0,1 20,7 V12 M13,15 L9,15 M9,15 L12,12 M9,15 L12,18" />
+              </Viewbox>
+              <TextBlock Text="Вернуть в IDE" FontSize="11" VerticalAlignment="Center" />
+            </StackPanel>
+          </ui:LiquidGlassButton>
+        </Grid>
+      </ui:LiquidGlassPanel>
+
+      <Border x:Name="PanelContainer" Grid.Row="2" />
+    </Grid>
+  </Grid>
+</Window>

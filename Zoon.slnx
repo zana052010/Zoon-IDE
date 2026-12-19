@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Zoon.Sdk/Zoon.Sdk.csproj" />
+    <Project Path="src/Zoon.Core/Zoon.Core.csproj" />
+    <Project Path="src/Zoon.UI/Zoon.UI.csproj" />
+    <Project Path="src/Zoon.Editor/Zoon.Editor.csproj" />
+    <Project Path="src/Zoon.Compilers/Zoon.Compilers.csproj" />
+    <Project Path="src/Zoon.Terminal/Zoon.Terminal.csproj" />
+    <Project Path="src/Zoon.Lsp/Zoon.Lsp.csproj" />
+    <Project Path="src/Zoon.WebStudio/Zoon.WebStudio.csproj" />
+    <Project Path="src/Zoon.Debugger/Zoon.Debugger.csproj" />
+    <Project Path="src/Zoon.Git/Zoon.Git.csproj" />
+    <Project Path="src/Zoon.Plugins/Zoon.Plugins.csproj" />
+    <Project Path="src/Zoon.App/Zoon.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Zoon.Tests/Zoon.Tests.csproj" />
+  </Folder>
+</Solution>

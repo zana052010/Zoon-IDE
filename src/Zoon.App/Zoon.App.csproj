@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Zoon.App</RootNamespace>
+    <AssemblyName>Zoon.App</AssemblyName>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Zoon.Sdk\Zoon.Sdk.csproj" />
+    <ProjectReference Include="..\Zoon.Core\Zoon.Core.csproj" />
+    <ProjectReference Include="..\Zoon.UI\Zoon.UI.csproj" />
+    <ProjectReference Include="..\Zoon.Editor\Zoon.Editor.csproj" />
+    <ProjectReference Include="..\Zoon.Compilers\Zoon.Compilers.csproj" />
+    <ProjectReference Include="..\Zoon.Terminal\Zoon.Terminal.csproj" />
+    <ProjectReference Include="..\Zoon.Lsp\Zoon.Lsp.csproj" />
+    <ProjectReference Include="..\Zoon.WebStudio\Zoon.WebStudio.csproj" />
+    <ProjectReference Include="..\Zoon.Debugger\Zoon.Debugger.csproj" />
+    <ProjectReference Include="..\Zoon.Git\Zoon.Git.csproj" />
+    <ProjectReference Include="..\Zoon.Plugins\Zoon.Plugins.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" />
+    <PackageReference Include="AvaloniaEdit.TextMate" />
+    <PackageReference Include="TextMateSharp.Grammars" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+</Project>

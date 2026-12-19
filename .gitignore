@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.log
+TestResults/
+artifacts/
+*.png
+!src/Zoon.App/Assets/zoon-ide.png
+!src/Zoon.App/Assets/zoon-ide-256.png

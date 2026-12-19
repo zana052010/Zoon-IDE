@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Zoon.Tests</RootNamespace>
+    <AssemblyName>Zoon.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Zoon.Sdk\Zoon.Sdk.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.Core\Zoon.Core.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.UI\Zoon.UI.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.Editor\Zoon.Editor.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.Compilers\Zoon.Compilers.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.Terminal\Zoon.Terminal.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.Lsp\Zoon.Lsp.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.WebStudio\Zoon.WebStudio.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.Debugger\Zoon.Debugger.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.Git\Zoon.Git.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.Plugins\Zoon.Plugins.csproj" />
+    <ProjectReference Include="..\..\src\Zoon.App\Zoon.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <PackageReference Include="Avalonia.Skia" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>
