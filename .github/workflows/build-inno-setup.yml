@@ -1,0 +1,105 @@
+name: Build Windows Inno Setup Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag to upload installer to"
+        required: false
+        default: "v0.1.0"
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-inno-setup:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish Zoon IDE (win-x64 self-contained)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "artifacts/release/win-x64-dir" | Out-Null
+          dotnet publish src/Zoon.App/Zoon.App.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=false `
+            -p:DebugType=none `
+            -p:DebugSymbols=false `
+            -o artifacts/release/win-x64-dir
+
+      - name: Ensure Inno Setup 6 (ISCC) is available
+        shell: pwsh
+        run: |
+          $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+          if (-not $iscc) {
+            $defaultPath = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+            if (-not (Test-Path $defaultPath)) {
+              Write-Host "Installing Inno Setup via Chocolatey..."
+              choco install innosetup -y --no-progress
+            }
+            if (Test-Path $defaultPath) {
+              "ISCC_PATH=$defaultPath" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            } else {
+              throw "ISCC.exe not found after installation."
+            }
+          } else {
+            "ISCC_PATH=$($iscc.Source)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+
+      - name: Compile Inno Setup installer
+        shell: pwsh
+        run: |
+          $tag = "${{ github.event.inputs.release_tag }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            $tag = "${{ github.ref_name }}"
+          }
+          if ($tag -notmatch '^v?\d+\.\d+') {
+            $tag = "v0.1.0"
+          }
+          $ver = $tag.TrimStart('v')
+          Write-Host "Building Inno Setup installer for version $ver using $env:ISCC_PATH"
+          & $env:ISCC_PATH `
+            "/DMyAppVersion=$ver" `
+            "/DPublishDir=..\..\artifacts\release\win-x64-dir" `
+            "/DOutputDir=..\..\artifacts\release" `
+            "scripts\inno\Zoon-IDE.iss"
+          if ($LASTEXITCODE -ne 0) {
+            throw "ISCC failed with exit code $LASTEXITCODE"
+          }
+          Get-Item "artifacts\release\Zoon-IDE-Setup-win-x64.exe" | Format-List Name, Length, FullName
+
+      - name: Upload installer workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zoon-IDE-Setup-win-x64
+          path: artifacts/release/Zoon-IDE-Setup-win-x64.exe
+          if-no-files-found: error
+
+      - name: Upload installer to GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.event.inputs.release_tag }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            $tag = "${{ github.ref_name }}"
+          }
+          if ([string]::IsNullOrWhiteSpace($tag) -or $tag -eq "main") {
+            $tag = "v0.1.0"
+          }
+          Write-Host "Uploading Zoon-IDE-Setup-win-x64.exe to release $tag..."
+          gh release upload $tag "artifacts/release/Zoon-IDE-Setup-win-x64.exe" --clobber
