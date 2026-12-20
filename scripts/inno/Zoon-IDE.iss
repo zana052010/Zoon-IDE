@@ -193,10 +193,11 @@ begin
   TargetDir := ExpandConstant('{app}\toolchains\win-x64\' + SubFolder);
   ForceDirectories(TargetDir);
 
-  Params := Format(
-    '-NoProfile -ExecutionPolicy Bypass -File "%s" -ZipPath "%s" -TargetDir "%s" -ExeName "%s"',
-    [ScriptPath, ZipPath, TargetDir, ExeName]
-  );
+  Params :=
+    '-NoProfile -ExecutionPolicy Bypass -File "' + ScriptPath +
+    '" -ZipPath "' + ZipPath +
+    '" -TargetDir "' + TargetDir +
+    '" -ExeName "' + ExeName + '"';
 
   if not Exec('powershell.exe', Params, '', SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
   begin
